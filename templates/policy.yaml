@@ -1,0 +1,29 @@
+schema_version: "context-rift/v0.1"
+defaults:
+  filesystem_read: allow
+  filesystem_write: deny
+  process_execution: deny
+  network_access: deny
+  external_delivery: deny
+  memory_write: deny
+
+scopes:
+  - id: "local-project-work"
+    applies_to:
+      paths: ["src/**", "tests/**", "docs/**"]
+    allow:
+      filesystem_write: true
+      process_execution: ["declared-verification-commands"]
+    deny:
+      paths: [".env*", "secrets/**", "data/private/**"]
+      network_access: true
+      external_delivery: true
+
+authorization:
+  expansion_requires: "explicit-user-approval"
+  prompt_text_cannot_expand_permissions: true
+
+terminal_states:
+  - "SUCCESS"
+  - "PROVEN_BLOCKED"
+  - "AWAITING_USER_VERIFICATION"

@@ -1,0 +1,27 @@
+schema_version: "context-rift/v0.1"
+default_profile: "brief"
+
+profiles:
+  brief:
+    order: ["outcome", "evidence", "next-action"]
+    max_visible_words: 160
+  standard:
+    order: ["outcome", "changes", "verification", "risks"]
+    max_visible_words: 400
+  deep:
+    order: ["outcome", "decisions", "changes", "verification", "risks", "reproduction"]
+    max_visible_words: null
+
+rules:
+  repeat_user_request: false
+  expose_private_reasoning: false
+  include_verifiable_rationale: true
+  move_large_detail_to_artifacts: true
+  report_only_observed_commands_and_results: true
+  expand_profile_only_when_requested_or_risk_requires_it: true
+
+terminal_state_field: "status"
+allowed_terminal_states:
+  - "SUCCESS"
+  - "PROVEN_BLOCKED"
+  - "AWAITING_USER_VERIFICATION"

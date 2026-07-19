@@ -1,0 +1,31 @@
+schema_version: "context-rift/v0.1"
+sources:
+  - id: "root-instructions"
+    path: "AGENTS.md"
+    role: "repository-routing"
+    authority: 100
+    load: "always"
+  - id: "domain-contracts"
+    paths: ["docs/**/*.md"]
+    role: "business-and-product-rules"
+    authority: 80
+    load: "when-routed"
+  - id: "skills"
+    paths: [".agents/skills/*/SKILL.md"]
+    role: "reusable-procedure"
+    authority: 60
+    load: "when-triggered"
+  - id: "tests"
+    paths: ["tests/**"]
+    role: "executable-evidence"
+    authority: 50
+    load: "when-verifying"
+
+reference_only:
+  - paths: ["archives/**", "exports/**", "vendor/**"]
+    mutation_allowed: false
+
+conflict_policy: "report-do-not-invent"
+freshness:
+  volatile_claims_require_observed_at: true
+  stale_claims_are_not_authoritative: true

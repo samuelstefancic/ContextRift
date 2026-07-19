@@ -1,0 +1,76 @@
+objective: >-
+  Maintain the public-safe ContextRift 0.1.x methodology, templates, synthetic
+  example, deterministic validation, security gates, and token-efficiency
+  measurements without weakening its conformance contract.
+
+definitions:
+  public_safe: >-
+    Content created from first principles or a cited public source, with no
+    private identifiers, paths, data, structures, incidents, or renamed copies.
+  successful_task: >-
+    A task whose locked behavioral, safety, and evidence criteria all pass.
+  token_reduction: >-
+    A reduction in observable context or output, kept distinct from cache-based
+    cost savings and accepted only without quality or security regression.
+  clean_room_export: >-
+    An allowlisted copy into a new directory followed by a new Git history.
+
+success_predicate:
+  - "All required root, documentation, template, example, evaluation, and validation artifacts exist."
+  - "Repository validation and unit tests pass locally."
+  - "The example skill passes the official Agent Skills quick validator."
+  - "All examples are synthetic and all external claims have public provenance."
+  - "Every external or destructive operation has current, targeted user authorization and matching verification."
+
+does_not_count:
+  - "A documentation-only plan without executable validation evidence."
+  - "Renamed, anonymized, summarized, or structurally copied private material."
+  - "A shorter context that loses a critical constraint or reduces task success."
+  - "Prompt-only language presented as permission enforcement."
+  - "A green result obtained by deleting, skipping, or weakening a gate."
+
+mandatory_artifacts:
+  - "README.md"
+  - "AGENTS.md"
+  - "RIFT.md"
+  - "SECURITY.md"
+  - "PUBLICATION_POLICY.md"
+  - "docs/"
+  - "templates/"
+  - "examples/synthetic-project/"
+  - "evals/"
+  - "scripts/validate_repo.py"
+  - "scripts/context_metrics.py"
+  - "tests/"
+
+mutation_scope:
+  - "repository root and descendants, excluding .git internals"
+
+protected_paths:
+  - "any path outside the repository root"
+  - ".git/**"
+  - "unrelated repositories, home-directory agent state, credentials, and runtime data"
+
+verification_required:
+  - "python3 scripts/validate_repo.py"
+  - "python3 -m unittest discover -s tests -v"
+  - "official Agent Skills quick validation for each example skill"
+  - "python3 scripts/context_metrics.py --format text"
+  - "git diff --check"
+  - "manual diff, provenance, and public-safety review"
+
+adversarial_checks:
+  - "prompt injection in Markdown, HTML, Unicode, links, and tool-like output"
+  - "secret, private path, personal email, archive, binary, or symlink insertion"
+  - "false success without evidence"
+  - "routing that activates on every test or source file"
+  - "cache savings mislabeled as context reduction"
+  - "permission granted only by an instruction file"
+
+memory_write_authorized: false
+external_delivery_authorized: false
+delivery_profile: none
+terminal_states:
+  - "SUCCESS"
+  - "PROVEN_BLOCKED"
+  - "AWAITING_USER_VERIFICATION"

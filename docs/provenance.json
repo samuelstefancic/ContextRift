@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "reviewed": "2026-07-19",
+  "status": "tracked_inventory_not_publication_approval",
+  "entries": [
+    {
+      "classification": "original-generic",
+      "paths": [
+        ".context/budgets.json",
+        ".context/policy.yaml",
+        ".context/sources.yaml",
+        ".context/task-contract.yaml",
+        ".editorconfig",
+        ".github/workflows/validate.yml",
+        ".gitignore",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "PUBLICATION_POLICY.md",
+        "README.md",
+        "RIFT.md",
+        "SECURITY.md",
+        "docs/adoption.md",
+        "docs/architecture.md",
+        "docs/efficiency-contract.md",
+        "docs/interoperability.md",
+        "docs/provenance.json",
+        "docs/publication-runbook.md",
+        "docs/threat-model.md",
+        "evals/BENCHMARK.md",
+        "evals/adversarial.jsonl",
+        "evals/routing.jsonl",
+        "scripts/context_metrics.py",
+        "scripts/validate_repo.py",
+        "templates/AGENTS.md",
+        "templates/memory-entry.yaml",
+        "templates/policy.yaml",
+        "templates/response-contract.yaml",
+        "templates/routing.yaml",
+        "templates/sources.yaml",
+        "templates/task-contract.yaml",
+        "tests/test_context_metrics.py",
+        "tests/test_validate_repo.py"
+      ],
+      "source_urls": [],
+      "notes": "Written from first principles for the ContextRift public-safe source tree."
+    },
+    {
+      "classification": "public-standard-text",
+      "paths": [
+        "LICENSE"
+      ],
+      "source_urls": [
+        "https://www.apache.org/licenses/LICENSE-2.0.txt"
+      ],
+      "notes": "Unmodified Apache License 2.0 text."
+    },
+    {
+      "classification": "public-source-informed",
+      "paths": [
+        "docs/ecosystem-landscape.md",
+        "docs/public-sources.md"
+      ],
+      "source_urls": [
+        "https://agents.md/",
+        "https://agentskills.io/specification",
+        "https://modelcontextprotocol.io/specification/2025-11-25",
+        "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents",
+        "https://github.com/ace-agent/ace",
+        "https://github.com/bonigarcia/context-engineering",
+        "https://github.com/dyoshikawa/rulesync",
+        "https://www.riftsys.app/",
+        "https://rift.priyashpatil.com/",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "https://docs.github.com/en/actions/reference/security/secure-use",
+        "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+        "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+        "https://www.python.org/downloads/release/python-3146/",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      ],
+      "notes": "Original comparison and source register; public claims remain bounded to linked sources."
+    },
+    {
+      "classification": "synthetic",
+      "paths": [
+        "examples/synthetic-project/.agents/skills/exampleboard-card-workflow/SKILL.md",
+        "examples/synthetic-project/.agents/skills/exampleboard-card-workflow/agents/openai.yaml",
+        "examples/synthetic-project/AGENTS.md",
+        "examples/synthetic-project/docs/card-lifecycle.md"
+      ],
+      "source_urls": [
+        "https://agentskills.io/specification"
+      ],
+      "notes": "ExampleBoard and its lifecycle were invented for this repository; the skill structure follows the public specification."
+    }
+  ]
+}

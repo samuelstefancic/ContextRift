@@ -1,0 +1,28 @@
+schema_version: "context-rift/v0.1"
+defaults:
+  load: ["AGENTS.md", "policy.yaml", "sources.yaml"]
+  skills: []
+
+routes:
+  - id: "domain-change"
+    priority: 100
+    match:
+      task_any: ["change domain behavior", "audit domain behavior"]
+      paths_any: ["src/domain/**", "tests/domain/**"]
+      exclude_task_any: ["run existing checks only"]
+    load: ["docs/domain-contract.md"]
+    skills: ["domain-workflow", "quality-verification"]
+
+  - id: "verification-only"
+    priority: 80
+    match:
+      task_any: ["run existing checks", "verify current worktree"]
+    skills: ["quality-verification"]
+
+composition:
+  domain_owner_required_for_business_oracles: true
+  verification_skill_does_not_own_domain_rules: true
+  path_match_alone_cannot_activate_a_route: true
+
+on_ambiguous: "PROVEN_BLOCKED"
+on_no_match: "use-defaults-only"

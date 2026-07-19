@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "measurement": "UTF-8 characters; token values are estimates unless provider telemetry is supplied",
+  "default_chars_per_token_estimate": 4.0,
+  "limits": {
+    "root_agents_md_chars": 6000,
+    "rift_md_chars": 10000,
+    "skill_md_chars": 12000,
+    "skill_catalog_metadata_chars": 5000,
+    "single_tool_result_chars": 16000,
+    "brief_response_words": 180,
+    "standard_response_words": 500
+  },
+  "optimization_targets": {
+    "median_active_context_reduction_percent": 30,
+    "median_visible_output_reduction_percent": 25,
+    "critical_constraint_retention_percent": 100,
+    "critical_case_success_regression_allowed": false
+  },
+  "release_rule": "Lock the benchmark and non-inferiority boundary before measuring a change."
+}

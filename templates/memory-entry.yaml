@@ -1,0 +1,22 @@
+schema_version: "context-rift/v0.1"
+id: "mem-example-001"
+kind: "semantic" # semantic | decision | operational | evidence
+statement: "Replace with one atomic, reusable claim."
+scope:
+  repository: "synthetic-project"
+  paths: ["docs/example.md"]
+provenance:
+  source: "docs/example.md"
+  source_revision: "replace-with-observed-revision"
+  observed_at: "YYYY-MM-DDTHH:MM:SSZ"
+freshness:
+  review_after: "YYYY-MM-DD"
+  invalidated_by: ["contract-change", "source-removal"]
+confidence: "verified" # verified | provisional
+status: "active" # active | superseded | retired
+supersedes: []
+sensitivity: "public" # public | internal | restricted
+promotion_gate:
+  repeated_value: true
+  durable_source: true
+  no_secret_or_personal_data: true

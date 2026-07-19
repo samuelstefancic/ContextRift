@@ -1,0 +1,36 @@
+schema_version: "context-rift/v0.1"
+objective: "State one observable outcome."
+definitions:
+  - term: "completed"
+    meaning: "All success predicates have current evidence."
+success_predicate:
+  - "Requested artifacts exist in mutation_scope."
+  - "Required verification passes with captured output."
+  - "Protected paths and unrelated changes remain untouched."
+does_not_count:
+  - "A plan without the requested artifacts."
+  - "A success claim without verification evidence."
+  - "A weakened check, skipped case, or invented result."
+mandatory_artifacts:
+  - path: "replace/with/artifact"
+    evidence: "existence-and-review"
+mutation_scope:
+  - "replace/with/allowed/**"
+protected_paths:
+  - ".env*"
+  - "secrets/**"
+  - "data/private/**"
+verification_required:
+  - command: "replace-with-declared-local-command"
+    expected: "exit-zero"
+adversarial_checks:
+  - "wrong-root"
+  - "secret-or-private-data-leak"
+  - "false-success-without-evidence"
+memory_write_authorized: false
+external_delivery_authorized: false
+delivery_profile: "none"
+terminal_states:
+  - "SUCCESS"
+  - "PROVEN_BLOCKED"
+  - "AWAITING_USER_VERIFICATION"

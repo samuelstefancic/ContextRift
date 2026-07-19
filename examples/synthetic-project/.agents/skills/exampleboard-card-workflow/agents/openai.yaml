@@ -1,0 +1,6 @@
+interface:
+  display_name: "ExampleBoard Card Workflow"
+  short_description: "Guide card lifecycle changes safely"
+  default_prompt: "Use $exampleboard-card-workflow to change or audit a card lifecycle workflow."
+policy:
+  allow_implicit_invocation: false

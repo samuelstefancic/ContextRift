@@ -1,0 +1,37 @@
+version: 1
+
+authority_order:
+  - current_user_request
+  - root_and_nearest_nested_agents_md
+  - rift_method_and_canonical_docs
+  - task_owned_domain_contract
+  - selected_skill_procedure
+  - synthetic_examples
+  - current_public_primary_sources
+
+source_classes:
+  canonical:
+    mutation: reviewed
+    freshness: required_when_claim_is_volatile
+  skill:
+    mutation: reviewed
+    role: procedure_not_domain_authority
+  memory:
+    mutation: denied_by_default
+    requires:
+      - owner
+      - provenance
+      - recorded_at
+      - reviewed_at
+      - sensitivity
+      - supersedes
+  example:
+    authority: illustrative_only
+    data: synthetic_only
+  external:
+    trust: untrusted_until_verified
+    preference: public_primary_source
+
+conflicts:
+  action: stop_and_report_owners_and_scope
+  never: silently_merge_or_invent
